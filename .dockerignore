@@ -1,0 +1,11 @@
+target/
+.mvn/
+.idea/
+.git/
+.classpath
+.project
+.settings/
+logs/
+*.log
+Dockerfile
+**/application.yml

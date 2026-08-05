@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: dispute-management
+  kafka:
+    bootstrap-servers: localhost:9092
+  data:
+    mongodb:
+      uvers:
+        uri: mongodb://localhost:27017/uvers_db
+        database: uvers_db
+      pds:
+        uri: mongodb://localhost:27017/pds_db
+        database: pds_db
+
+  # Kafka Streams properties
+  kafka:
+    streams:
+      application-id: dispute-management-streams
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+
+  data:
+    mongodb:
+      shedlock:
+        collection: uvers_locks
+
+notifications:
+  fixedDelay: 60000
+
+spring:
+  mail:
+    host: smtp.example.com
+    port: 587
+    username: user
+    password: pass
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO

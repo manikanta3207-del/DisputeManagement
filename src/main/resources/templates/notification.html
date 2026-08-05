@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notification</title>
+  </head>
+  <body>
+    <h2>Incident Notification</h2>
+    <p>Incident ID: <span th:text="${incidentId}">INCIDENT</span></p>
+    <p>Description: <span th:text="${description}">DESCRIPTION</span></p>
+    <p>Vehicle: <span th:text="${vehicleId}">VEHICLE</span></p>
+    <p>Occurred At: <span th:text="${occurredAt}">TIME</span></p>
+  </body>
+</html>

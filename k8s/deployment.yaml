@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dispute-management
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dispute-management
+  template:
+    metadata:
+      labels:
+        app: dispute-management
+    spec:
+      containers:
+        - name: app
+          image: <your-registry>/dispute-management:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: dispute-management-config
+            - secretRef:
+                name: dispute-management-secrets
+          volumeMounts:
+            - name: app-config
+              mountPath: /config
+              readOnly: true
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+      volumes:
+        - name: app-config
+          configMap:
+            name: dispute-management-config
+            items:
+              - key: application.yml
+                path: application.yml
